@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="container">
+    <!-- Save indicator and Clear button (ADD THIS NEW SECTION) -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+      <div id="saveIndicator" style="display: none; background: #4ade80; color: white; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        ✓ Saved!
+      </div>
+      <button onclick="clearAllData()" style="margin-top: 10px; background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;">
+        Clear All Data
+      </button>
+    </div>
+
+    <div class="header">
+        <h1 id="monthName">October</h1>
+        <div class="subtitle">•BUDGET DASHBOARD•</div>
+    </div>
+    
+    <div class="top-controls">
+        <div class="control-group">
+            <label>BUDGET PERIOD</label>
+            <div class="date-inputs">
+                <input type="date" id="startDate" value="2025-10-01" onchange="updateMonth()">
+                <span>-</span>
+                <input type="date" id="endDate" value="2025-10-31">
+            </div>
+        </div>
+        <div class="control-group">
+            <label>CURRENCY</label>
+            <select id="currency" onchange="updateAll()">
+                <option value="₹">₹ (INR)</option>
+                <option value="$">$ (USD)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="£">£ (GBP)</option>
+                <option value="¥">¥ (JPY)</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="label">INCOME</div>
+            <div class="amount" id="summaryIncome">₹10,600.00</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">EXPENSES</div>
+            <div class="amount" id="summaryExpenses">₹2,430.00</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">BILLS</div>
+            <div class="amount" id="summaryBills">₹2,828.50</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">SAVINGS</div>
+            <div class="amount" id="summarySavings">₹4,570.00</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">DEBT</div>
+            <div class="amount" id="summaryDebt">₹855.00</div>
+        </div>
+    </div>
+    
+    <div class="dashboard-row">
+        <div class="dashboard-card">
+            <h3>FINANCIAL OVERVIEW</h3>
+            <div class="financial-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>PLANNED</th>
+                            <th>ACTUAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>• Rollover</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>• Income</td>
+                            <td id="foIncomePlanned">₹10,600.00</td>
+                            <td id="foIncomeActual">₹10,600.00</td>
+                        </tr>
+                        <tr>
+                            <td>- Expenses</td>
+                            <td id="foExpensesPlanned">₹2,430.00</td>
+                            <td id="foExpensesActual">₹2,430.00</td>
+                        </tr>
+                        <tr>
+                            <td>- Bills</td>
+                            <td id="foBillsPlanned">₹2,828.50</td>
+                            <td id="foBillsActual">₹2,828.50</td>
+                        </tr>
+                        <tr>
+                            <td>- Savings</td>
+                            <td id="foSavingsPlanned">₹4,570.00</td>
+                            <td id="foSavingsActual">₹4,570.00</td>
+                        </tr>
+                        <tr>
+                            <td>- Debt</td>
+                            <td id="foDebtPlanned">₹855.00</td>
+                            <td id="foDebtActual">₹855.00</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>LEFT</td>
+                            <td id="foLeftPlanned">₹-83.50</td>
+                            <td id="foLeftActual">₹-83.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="dashboard-card white">
+            <h3>AMOUNT LEFT TO SPEND</h3>
+            <div class="amount-left">
+                <div class="big-amount" id="amountLeft">₹-83.50</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-card white">
+            <h3>CASH FLOW</h3>
+            <div class="cash-flow-chart" id="cashFlow">
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-tables">
+        <div class="category-card">
+            <h3>INCOME</h3>
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PLANNED</th>
+                        <th>ACTUAL</th>
+                    </tr>
+                </thead>
+                <tbody id="incomeTable">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="category-card">
+            <h3>BILLS</h3>
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PLANNED</th>
+                        <th>ACTUAL</th>
+                        <th>PROGRESS</th>
+                    </tr>
+                </thead>
+                <tbody id="billsTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="category-tables">
+        <div class="category-card">
+            <h3>EXPENSES</h3>
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PLANNED</th>
+                        <th>ACTUAL</th>
+                        <th>PROGRESS</th>
+                    </tr>
+                </thead>
+                <tbody id="expensesTable">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="category-card">
+            <h3>SAVINGS</h3>
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PLANNED</th>
+                        <th>ACTUAL</th>
+                        <th>PROGRESS</th>
+                    </tr>
+                </thead>
+                <tbody id="savingsTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="category-tables">
+        <div class="category-card">
+            <h3>DEBT</h3>
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PLANNED</th>
+                        <th>ACTUAL</th>
+                        <th>PROGRESS</th>
+                    </tr>
+                </thead>
+                <tbody id="debtTable">
+                </tbody>
+            </table>
+        </div>
+        <div></div>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
